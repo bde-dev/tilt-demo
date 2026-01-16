@@ -1,0 +1,14 @@
+[tools]
+uv = "0.9.22"
+python = "3.14"
+
+[settings]
+idiomatic_version_file_enable_tools = []
+
+[tasks.test]
+description = "Run tests with pytest"
+run = "uv run pytest"
+
+[tasks.test-cov]
+description = "Run tests with coverage report"
+run = "uv run pytest --cov=src --cov-report=term-missing"
