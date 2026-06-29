@@ -1,6 +1,11 @@
 [tools]
 uv = "0.9.22"
 python = "3.14"
+k3d = "5.8.3"
+tilt = "0.36.0"
+dotnet = "10.0.102"
+kubectl = "1.35.0"
+k9s = "0.50.18"
 
 [settings]
 idiomatic_version_file_enable_tools = []

@@ -1,0 +1,27 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+
+metadata:
+  name: dev-cluster
+
+image: docker.io/rancher/k3s:v1.31.5-k3s1
+network: dev-cluster-network
+
+ports:
+  - port: 9000:80
+    nodeFilters:
+      - loadbalancer
+
+files:
+  - description: "apps namespace"
+    source: ./namespace.yaml
+    destination: /var/lib/rancher/k3s/server/manifests/namespace.yaml
+
+registries:
+  create:
+    name: dev-cluster-registry
+
+options:
+  kubeconfig:
+    updateDefaultKubeconfig: true
+    switchCurrentContext: false

@@ -3,5 +3,22 @@
     "context": "..",
     "dockerfile": "Dockerfile"
   },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [
+    10350,
+    9000
+  ],
+  "portsAttributes": {
+    "10350": {
+      "label": "tilt-ui",
+      "onAutoForward": "notify"
+    },
+    "9000": {
+      "label": "k3d-lb",
+      "onAutoForward": "notify"
+    }
+  },
   "postCreateCommand": "scripts/setup"
 }
